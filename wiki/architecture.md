@@ -198,7 +198,7 @@ Two areas side-by-side (`.contact-layout`):
 
 **Left — Form** (`.contact-form`):
 - Fields: role (radio), full name, grade (select), email, phone (optional), preferred contact (radio), message (textarea, 500 char limit)
-- Honeypot field (`_gotcha`) for spam prevention
+- Honeypot field (`hp_check`) for spam prevention
 - All labels and options bilingual (EN/BG)
 - Submits via `fetch` to the `ub-contact` Cloudflare Worker (relays to Telegram) — shows inline success/error state
 
@@ -265,9 +265,9 @@ The Worker checks the Origin allowlist and honeypot, validates fields, and posts
 2. `fetch` POST with `FormData` + `Accept: application/json`
 3. On `res.ok` → form replaced with success confirmation
 4. On failure → inline error + button re-enables
-5. Honeypot field (`_gotcha`) present for bot filtering
+5. Honeypot field (`hp_check`) present for bot filtering — the Worker silently returns success if it is filled
 
-**Free tier limit**: 50 submissions/month. Upgrade if volume increases.
+**Limits**: Cloudflare Workers free tier (100k requests/day); no per-month submission cap.
 
 ---
 
@@ -336,4 +336,4 @@ processing so folders are served as-is.
 - The base logo uses `mix-blend-mode: multiply` which fits light backgrounds; dark headers and dark canvas backgrounds rely on `logo-white.png` to maintain visual contrast.
 - Google Maps embed requires internet connection to load — shows blank grey box when offline
 - Old `*.html` URLs return 404 after the clean-URL migration (no redirect stubs)
-- `/privacy/` and `/terms/` now carry real bilingual content (previously both were an accidental copy of the homepage). The contact form requires a privacy-policy consent checkbox before submission, and is restricted in copy (not technically enforced) to parents/guardians or students 18+. Clause 4 of the privacy policy intentionally does not name specific vendors (Formspree, Google, Cloudflare) — see `Handoff.md` for the fuller version and why that's a temporary simplification.
+- `/privacy/` and `/terms/` now carry real bilingual content (previously both were an accidental copy of the homepage). The contact form requires a privacy-policy consent checkbox before submission, and is restricted in copy (not technically enforced) to parents/guardians or students 18+. Clause 4 of the privacy policy intentionally does not name specific vendors (Cloudflare, Telegram, Google) — see `Handoff.md` for the fuller version and why that's a temporary simplification.

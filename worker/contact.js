@@ -48,7 +48,7 @@ export default {
     }
 
     // Honeypot: bots fill hidden fields. Pretend success so they don't retry.
-    if (clean(form.get('_gotcha'), 200)) return json({ ok: true });
+    if (clean(form.get('hp_check'), 200)) return json({ ok: true });
 
     const role = clean(form.get('role'), 20);
     const fullname = clean(form.get('fullname'), LIMITS.fullname);

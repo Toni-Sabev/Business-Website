@@ -23,7 +23,7 @@ A highly polished, multi-page interactive platform with 3D WebGL visuals, fully 
 | **Home** | Live — Three.js continent-dot globe (smaller on phones), Antoine de Saint-Exupéry bilingual quote, "What we offer" grid, **Swimming Match Engine (SME) showcase** (replaced the "Our path" strip), who-we-are stats |
 | **Technologies / SME** | Live — hub page and `/technologies/swim-match-engine/` explaining the database, matching and ranking pipeline with sample tables |
 | **About** | Live — Company tenets, comparison matrix, 3 founder cards with dual-photo setups and detailed bios |
-| **Contact** | Live — enquiry form (Formspree client-side fetch), required privacy-policy consent checkbox, age-restriction notice (parents/guardians or 18+), office details, Sofia map embed, site-wide (softened) orbital canvas; dark navy theme with seamless footer |
+| **Contact** | Live — enquiry form (client-side fetch → `ub-contact` Cloudflare Worker → Telegram bot), required privacy-policy consent checkbox, age-restriction notice (parents/guardians or 18+), office details, Sofia map embed, site-wide (softened) orbital canvas; dark navy theme with seamless footer |
 | **Resources** | Live — article index with category filtering chips |
 | **Compass** | **Disabled** (2026-07-09) — deemed not useful enough to keep live. Page, script, styles, and Worker proxy all still exist in the repo and work if visited directly, but nothing links to `/compass/` anymore (nav, footer, home page section, and sitemap entry are all commented out). |
 | **Articles** | Live — long-form articles (NCAA guide, STEM benefits, OPT/CPT employment, SEVIS lifecycle) |
@@ -58,7 +58,7 @@ Integrate a searchable FAQ section on the Resources page.
 ## Long-Term
 
 ### CRM & Lead Pipeline
-Once form volume grows, connect Formspree submissions to a simple CRM pipeline (Notion database, Airtable, or HubSpot) using Zapier to auto-generate lead cards.
+Once form volume grows, extend the `ub-contact` Worker to also write each submission to a simple CRM (Notion database, Airtable, or HubSpot) via its API to auto-generate lead cards — this also gives a stored copy, which Telegram-only delivery lacks.
 
 ### Direct Booking Integration
 Replace or supplement the inquiry form with a direct calendar booking widget (e.g., Calendly embed) for scheduling initial 45-minute consultations.

@@ -2,6 +2,18 @@
 
 ---
 
+## Session 2026-11-28 — Contact form moved to Telegram
+
+- Contact form submissions now go to a Telegram bot instead of an email form service, which has been removed entirely.
+- New Cloudflare Worker `ub-contact` (`worker/contact.js`, endpoint `https://ub-contact.rapid-poetry-d971.workers.dev`). It checks an Origin allowlist (`uspeshno-budeshte.org`, `www.`, `toni-sabev.github.io`) and the honeypot, validates and caps the fields, then calls Telegram `sendMessage` with HTML formatting.
+- Secrets live only in Cloudflare (Worker → Settings → Runtime variables and secrets): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Nothing is needed on the GitHub side. The Worker is deployed by pasting the code in the dashboard editor (no wrangler config in the repo), so **any change to `worker/contact.js` has to be redeployed by hand**.
+- Honeypot field renamed to `hp_check`.
+- Tested end-to-end with curl and on the live site.
+- Caveat: there's no stored copy of submissions. If Telegram delivery fails, the visitor sees an error and has to retry. Errors show up under the Worker's Observability → Logs.
+- Don't use a "Secrets Store" binding for the token: the code reads plain `env.X` secrets, not `await env.X.get()`.
+
+---
+
 ## Session 2026-10-19 — SME showcase, dark contact page, globe/iOS lessons
 
 **Home page**
@@ -36,7 +48,7 @@
 
 **Version**: 1.8 — Compass prompt overhaul, home page "What we offer" section, compass chip redesign
 **Deployed**: GitHub Pages — `https://toni-sabev.github.io/Business-Website/`
-**Form**: Formspree `xrejonok` → `info@uspeshno-budeshte.com`
+**Form**: email form service → `info@uspeshno-budeshte.com` (replaced by Telegram Worker on 2026-11-28)
 **AI Worker**: Cloudflare Workers — `https://ub-chat-proxy.rapid-poetry-d971.workers.dev`
 **AI Model**: Gemini 2.5 Flash via Google AI Studio API
 **Repo**: `https://github.com/Toni-Sabev/Business-Website`
@@ -63,7 +75,7 @@
 
 **Version**: 1.7 — home page fully revised, all copy updated, flags hero photo  
 **Deployed**: GitHub Pages — `https://toni-sabev.github.io/Business-Website/`  
-**Form**: Formspree `xrejonok` → `info@uspeshno-budeshte.com`  
+**Form**: email form service → `info@uspeshno-budeshte.com` (replaced by Telegram Worker on 2026-11-28)  
 **AI Worker**: Cloudflare Workers — `https://ub-chat-proxy.rapid-poetry-d971.workers.dev`  
 **AI Model**: Gemini 2.5 Flash via Google AI Studio API  
 **Repo**: `https://github.com/Toni-Sabev/Business-Website`
@@ -71,7 +83,7 @@
 ### Pages live
 - `index.html` — home page: flags hero photo, trust strip, packages (flip cards), who-we-are stats, Compass feature, resources teaser, CTA flip block
 - `about.html` — founders section (3 cards) + navy CTA flip block
-- `contact.html` — form + sidebar, Formspree wired
+- `contact.html` — form + sidebar, form backend wired
 - `resources.html` — article list with chips
 - `compass.html` — Compass AI assistant (full-page chat)
 - `articles/employment-international-athlete.html`
@@ -104,12 +116,12 @@
 
 **Version**: 1.2 — three-page site (About, Resources, Contact) + employment article, bilingual, form live  
 **Deployed**: GitHub Pages — `https://toni-sabev.github.io/Business-Website/`  
-**Form**: Formspree `maqvlwzr` → `info@uspeshno-budeshte.com` — tested and confirmed working  
+**Form**: email form service → `info@uspeshno-budeshte.com` — tested and confirmed working (replaced 2026-11-28)  
 **Repo**: `https://github.com/Toni-Sabev/Business-Website`
 
 ### Pages live
 - `about.html` — landing page, packages section, founder cards
-- `contact.html` — form + sidebar, Formspree wired
+- `contact.html` — form + sidebar, form backend wired
 - `resources.html` — article list with chips
 - `articles/employment-international-athlete.html` — first full article
 
@@ -119,7 +131,7 @@
 - 3 founder cards with dual photos, updated bios, accomplishment bullets
 - Resources page with article cards and grey category chips
 - Employment article with hero image, comparison table, service CTA
-- Formspree enquiry form with inline success/error state
+- Enquiry form with inline success/error state
 - Consistent footer across all pages
 - Google Maps embed (Sofia pin)
 - GitHub Pages deployment
@@ -194,7 +206,7 @@
 
 **Other**
 - Cloudflare Web Analytics beacon added to all pages
-- Formspree endpoint updated to `xrejonok`
+- Form endpoint updated
 - About page CTA flip block added (front: "Ready to start?", back: free call details + bullets)
 
 ---
@@ -246,7 +258,7 @@
 - Default language set to Bulgarian throughout
 - 5-service grid: removed 820px cap, made full-width with responsive breakpoints
 - Service cards widened by reducing 5-col gap from 24px→16px
-- Formspree integration wired and tested — form submissions land in email
+- Form integration wired and tested — form submissions land in email
 - Contact page: removed placeholder header section, removed Office block, added live Sofia map
 - Footer synced to identical markup on both pages
 - GitHub Pages deployed

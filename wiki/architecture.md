@@ -200,7 +200,7 @@ Two areas side-by-side (`.contact-layout`):
 - Fields: role (radio), full name, grade (select), email, phone (optional), preferred contact (radio), message (textarea, 500 char limit)
 - Honeypot field (`_gotcha`) for spam prevention
 - All labels and options bilingual (EN/BG)
-- Submits via `fetch` to Formspree — shows inline success/error state
+- Submits via `fetch` to the `ub-contact` Cloudflare Worker (relays to Telegram) — shows inline success/error state
 
 **Right — Details sidebar** (`.contact-details`):
 - Email: `info@uspeshno-budeshte.com`
@@ -253,12 +253,12 @@ Each founder card (`.founder-card`) is a horizontal flex row at ≥ 640px.
 
 ---
 
-## Form Integration (Formspree)
+## Form Integration (Telegram via Cloudflare Worker)
 
-**Endpoint**: `https://formspree.io/f/maqvlwzr`
-**Account**: `info@uspeshno-budeshte.com`
+**Endpoint**: `https://ub-contact.rapid-poetry-d971.workers.dev` (source: `worker/contact.js`, deployed manually via the Cloudflare dashboard)
+**Secrets** (Worker → Settings → Runtime variables and secrets): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
 
-Submissions are emailed to `info@uspeshno-budeshte.com` by Formspree. Also visible in the Formspree dashboard at formspree.io.
+The Worker checks the Origin allowlist and honeypot, validates fields, and posts a formatted message to the Telegram chat. There is no stored copy of submissions — if Telegram delivery fails, the form shows an error and the visitor must retry. Worker errors are visible under Observability → Logs.
 
 **Flow**:
 1. Client-side validation (role, name, grade, email required)
@@ -335,6 +335,5 @@ processing so folders are served as-is.
 - `compass/index.html` has no `<footer>` at all (every other live page does) — pre-existing, not addressed in the font/legal-pages work.
 - The base logo uses `mix-blend-mode: multiply` which fits light backgrounds; dark headers and dark canvas backgrounds rely on `logo-white.png` to maintain visual contrast.
 - Google Maps embed requires internet connection to load — shows blank grey box when offline
-- Formspree free tier: first submission to a new form requires email verification from Formspree before delivery begins
 - Old `*.html` URLs return 404 after the clean-URL migration (no redirect stubs)
 - `/privacy/` and `/terms/` now carry real bilingual content (previously both were an accidental copy of the homepage). The contact form requires a privacy-policy consent checkbox before submission, and is restricted in copy (not technically enforced) to parents/guardians or students 18+. Clause 4 of the privacy policy intentionally does not name specific vendors (Formspree, Google, Cloudflare) — see `Handoff.md` for the fuller version and why that's a temporary simplification.
